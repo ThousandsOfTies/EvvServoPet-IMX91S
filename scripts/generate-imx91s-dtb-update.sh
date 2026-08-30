@@ -3,4 +3,4 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec "${script_dir}/targets/frdm-imx91s/provisioning/uuu/generate-dtb-update.sh" "$@"
+exec "${script_dir}/target/provisioning/uuu/generate-dtb-update.sh" "$@"

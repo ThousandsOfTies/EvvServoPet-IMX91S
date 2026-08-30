@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CAPSULE = REPO_ROOT / "scripts" / "targets" / "frdm-imx91s"
+CAPSULE = REPO_ROOT / "scripts" / "target"
 OVERLAY = CAPSULE / "device-tree" / "imx91s-gar-servo-pet-i2c4-overlay.dtso"
 PUBLIC_DTB_BUILDER = REPO_ROOT / "scripts" / "build-imx91s-dtb.sh"
 PUBLIC_UUU_GENERATOR = REPO_ROOT / "scripts" / "generate-imx91s-uuu.sh"
@@ -50,7 +50,7 @@ class FrdmImx91sCapsuleTests(unittest.TestCase):
         }
         for wrapper_name, target in wrapper_targets.items():
             wrapper = (REPO_ROOT / "scripts" / wrapper_name).read_text(encoding="utf-8")
-            self.assertIn(f"targets/frdm-imx91s/{target}", wrapper)
+            self.assertIn(f"target/{target}", wrapper)
 
     def test_uuu_compatibility_entrypoint_uses_canonical_product_defaults(self) -> None:
         environment = dict(os.environ)

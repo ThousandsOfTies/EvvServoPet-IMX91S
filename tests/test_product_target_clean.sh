@@ -35,11 +35,11 @@ for relative in "${required[@]}"; do
 done
 mkdir -p "${bundle}/files/gar-servo-pet"
 printf 'direct app\n' > "${bundle}/files/gar-servo-pet/run"
-cp "${repo_root}/config/deployments/frdm-imx91s.artifact.json" \
+cp "${repo_root}/config/artifact.json" \
   "${bundle}/artifact.json"
 
 GAR_IMX91S_UUU_CONFIG="${repo_root}/config/frdm-imx91s.env.example" \
-  make -C "$repo_root" clean DEPLOYMENT=frdm-imx91s ARTIFACT_ROOT="$bundle" >/dev/null
+  make -C "$repo_root" clean ARTIFACT_ROOT="$bundle" >/dev/null
 test ! -e "${bundle}/files/gar-servo-pet"
 test ! -e "${bundle}/artifact.json"
 test ! -e "${bundle}/.gar-base"
@@ -54,27 +54,11 @@ python3 "${repo_root}/scripts/overlay_archive.py" extract \
 test ! -e "${test_root}/cleaned/opt/gar/apps/gar-servo-pet"
 test -f "${test_root}/cleaned/usr/local/gar-servo-pet/README.md"
 
-# FRDM cleanup must not mutate an artifact owned by the Lyra deployment.
-mkdir -p "${bundle}/files/gar-servo-pet"
-printf 'preserve Lyra payload\n' > "${bundle}/files/gar-servo-pet/run"
-cp "${repo_root}/config/deployments/luckfox-rk3506.artifact.json" \
-  "${bundle}/artifact.json"
-before="$(sha256sum \
-  "${bundle}/pub/rootfs/usr.local.tar.bz2" \
-  "${bundle}/artifact.json" \
-  "${bundle}/files/gar-servo-pet/run")"
-make -C "$repo_root" clean DEPLOYMENT=frdm-imx91s ARTIFACT_ROOT="$bundle" >/dev/null
-after="$(sha256sum \
-  "${bundle}/pub/rootfs/usr.local.tar.bz2" \
-  "${bundle}/artifact.json" \
-  "${bundle}/files/gar-servo-pet/run")"
-test "$before" = "$after"
-
 # A malformed overlay must fail before the adjacent completed tree replaces
 # the current artifact root.
 mkdir -p "${bundle}/files/gar-servo-pet"
 printf 'direct app\n' > "${bundle}/files/gar-servo-pet/run"
-cp "${repo_root}/config/deployments/frdm-imx91s.artifact.json" \
+cp "${repo_root}/config/artifact.json" \
   "${bundle}/artifact.json"
 python3 - "${bundle}/pub/rootfs/usr.local.tar.bz2" <<'PY'
 import sys

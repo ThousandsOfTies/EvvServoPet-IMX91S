@@ -1,39 +1,37 @@
 #!/usr/bin/env bash
-# FRDM-IMX91S Target Capsule: build the selected Application Capsule and merge
-# it into the Product's UUU component bundle. BSP components remain inputs.
+# FRDM-IMX91S target: build the fixed GarServoPet application and merge it into
+# the Product's UUU component bundle. BSP components remain inputs.
 set -euo pipefail
 
-repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-: "${GAR_DEPLOYMENT:?deployment dispatcher did not set GAR_DEPLOYMENT}"
-: "${GAR_DEPLOYMENT_PROFILE:?deployment dispatcher did not set GAR_DEPLOYMENT_PROFILE}"
-: "${GAR_PRODUCT_ID:?deployment dispatcher did not set GAR_PRODUCT_ID}"
-: "${GAR_TARGET:?deployment dispatcher did not set GAR_TARGET}"
-: "${GAR_TARGET_ARTIFACT_KIND:?deployment dispatcher did not set GAR_TARGET_ARTIFACT_KIND}"
-: "${GAR_TARGET_ARTIFACT_MANIFEST:?deployment dispatcher did not set GAR_TARGET_ARTIFACT_MANIFEST}"
-: "${GAR_TARGET_DEFAULT_CONFIG:?deployment dispatcher did not set GAR_TARGET_DEFAULT_CONFIG}"
-: "${GAR_TARGET_LOCAL_CONFIG:?deployment dispatcher did not set GAR_TARGET_LOCAL_CONFIG}"
-: "${GAR_APP_ID:?deployment dispatcher did not set GAR_APP_ID}"
-: "${GAR_APP_MANIFEST:?deployment dispatcher did not set GAR_APP_MANIFEST}"
-: "${GAR_APP_ROOT:?deployment dispatcher did not set GAR_APP_ROOT}"
-: "${GAR_APP_BUILD_GOAL:?deployment dispatcher did not set GAR_APP_BUILD_GOAL}"
-: "${GAR_APP_BINARY:?deployment dispatcher did not set GAR_APP_BINARY}"
-: "${GAR_APP_BINARY_NAME:?deployment dispatcher did not set GAR_APP_BINARY_NAME}"
-: "${GAR_APP_ENTRYPOINT:?deployment dispatcher did not set GAR_APP_ENTRYPOINT}"
-: "${GAR_APP_ENTRYPOINT_NAME:?deployment dispatcher did not set GAR_APP_ENTRYPOINT_NAME}"
-: "${GAR_APP_README:?deployment dispatcher did not set GAR_APP_README}"
-: "${GAR_APP_INSTALL_DIR:?deployment dispatcher did not set GAR_APP_INSTALL_DIR}"
-: "${GAR_APP_I2C_CONFIG_DEST:?deployment dispatcher did not set GAR_APP_I2C_CONFIG_DEST}"
-: "${GAR_APP_CONNECTIONS_CONFIG_DEST:?deployment dispatcher did not set GAR_APP_CONNECTIONS_CONFIG_DEST}"
-: "${GAR_APP_SERVO_CONFIG_DEST:?deployment dispatcher did not set GAR_APP_SERVO_CONFIG_DEST}"
-: "${GAR_HARDWARE_BINDING:?deployment dispatcher did not set GAR_HARDWARE_BINDING}"
-: "${GAR_RUNTIME_I2C_CONFIG:?deployment dispatcher did not set GAR_RUNTIME_I2C_CONFIG}"
-: "${GAR_RUNTIME_CONNECTIONS_CONFIG:?deployment dispatcher did not set GAR_RUNTIME_CONNECTIONS_CONFIG}"
-: "${GAR_RUNTIME_SERVO_CONFIG:?deployment dispatcher did not set GAR_RUNTIME_SERVO_CONFIG}"
+: "${GAR_PRODUCT_ID:?fixed Product entrypoint did not set GAR_PRODUCT_ID}"
+: "${GAR_TARGET:?fixed Product entrypoint did not set GAR_TARGET}"
+: "${GAR_TARGET_ARTIFACT_KIND:?fixed Product entrypoint did not set GAR_TARGET_ARTIFACT_KIND}"
+: "${GAR_TARGET_ARTIFACT_MANIFEST:?fixed Product entrypoint did not set GAR_TARGET_ARTIFACT_MANIFEST}"
+: "${GAR_TARGET_DEFAULT_CONFIG:?fixed Product entrypoint did not set GAR_TARGET_DEFAULT_CONFIG}"
+: "${GAR_TARGET_LOCAL_CONFIG:?fixed Product entrypoint did not set GAR_TARGET_LOCAL_CONFIG}"
+: "${GAR_APP_ID:?fixed Product entrypoint did not set GAR_APP_ID}"
+: "${GAR_APP_MANIFEST:?fixed Product entrypoint did not set GAR_APP_MANIFEST}"
+: "${GAR_APP_ROOT:?fixed Product entrypoint did not set GAR_APP_ROOT}"
+: "${GAR_APP_BUILD_GOAL:?fixed Product entrypoint did not set GAR_APP_BUILD_GOAL}"
+: "${GAR_APP_BINARY:?fixed Product entrypoint did not set GAR_APP_BINARY}"
+: "${GAR_APP_BINARY_NAME:?fixed Product entrypoint did not set GAR_APP_BINARY_NAME}"
+: "${GAR_APP_ENTRYPOINT:?fixed Product entrypoint did not set GAR_APP_ENTRYPOINT}"
+: "${GAR_APP_ENTRYPOINT_NAME:?fixed Product entrypoint did not set GAR_APP_ENTRYPOINT_NAME}"
+: "${GAR_APP_README:?fixed Product entrypoint did not set GAR_APP_README}"
+: "${GAR_APP_INSTALL_DIR:?fixed Product entrypoint did not set GAR_APP_INSTALL_DIR}"
+: "${GAR_APP_I2C_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_I2C_CONFIG_DEST}"
+: "${GAR_APP_CONNECTIONS_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_CONNECTIONS_CONFIG_DEST}"
+: "${GAR_APP_SERVO_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_SERVO_CONFIG_DEST}"
+: "${GAR_HARDWARE_BINDING:?fixed Product entrypoint did not set GAR_HARDWARE_BINDING}"
+: "${GAR_RUNTIME_I2C_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_I2C_CONFIG}"
+: "${GAR_RUNTIME_CONNECTIONS_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_CONNECTIONS_CONFIG}"
+: "${GAR_RUNTIME_SERVO_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_SERVO_CONFIG}"
 
-# Target-local settings may tune UUU, but cannot replace the composition that
-# package_target.py already validated.
-readonly GAR_DEPLOYMENT GAR_DEPLOYMENT_PROFILE GAR_PRODUCT_ID GAR_TARGET
+# Target-local settings may tune UUU, but cannot replace the fixed
+# Product/application/target composition.
+readonly GAR_PRODUCT_ID GAR_TARGET
 readonly GAR_TARGET_ARTIFACT_KIND GAR_TARGET_ARTIFACT_MANIFEST
 readonly GAR_TARGET_DEFAULT_CONFIG GAR_TARGET_LOCAL_CONFIG
 readonly GAR_APP_ID GAR_APP_MANIFEST GAR_APP_ROOT GAR_APP_BUILD_GOAL
@@ -106,7 +104,6 @@ esac
   die "this Product Target Capsule expects gar-servo-pet: $GAR_APP_ID"
 [[ "$GAR_TARGET_ARTIFACT_KIND" == "uuu-image-and-app" ]] || \
   die "deployment artifact kind must be uuu-image-and-app: $GAR_TARGET_ARTIFACT_KIND"
-[[ -f "$GAR_DEPLOYMENT_PROFILE" ]] || die "deployment profile is missing"
 [[ -f "$GAR_HARDWARE_BINDING" ]] || die "hardware binding is missing"
 [[ -f "$GAR_TARGET_ARTIFACT_MANIFEST" ]] || die "artifact manifest is missing"
 
@@ -193,7 +190,7 @@ write_uuu_checksums() {
   )
 }
 
-artifact_is_this_deployment() {
+artifact_is_this_target() {
   [[ -f "${artifact_root}/artifact.json" ]] || return 1
   python3 - "${artifact_root}/artifact.json" "$GAR_TARGET" "$GAR_APP_ID" "$GAR_APP_INSTALL_DIR" <<'PY'
 import json
@@ -218,7 +215,7 @@ if [[ "${1:-}" == "clean" ]]; then
     make_in_container clean
   fi
   cleaned_artifact=0
-  if [[ -d "$artifact_root" ]] && artifact_is_this_deployment; then
+  if [[ -d "$artifact_root" ]] && artifact_is_this_target; then
     for path in \
       "$artifact_root" \
       "${artifact_root}/pub" \
@@ -263,7 +260,7 @@ if [[ "${1:-}" == "clean" ]]; then
     rm -f -- "${clean_next}/artifact.json" "${clean_next}/bundle-info.txt"
     cat > "${clean_work}/bundle-info.txt" <<EOF
 ${GAR_PRODUCT_NAME:-GarServoPet} FRDM-IMX91S component UUU bundle
-Application capsule ${GAR_APP_ID} removed by package-target.sh clean.
+Application capsule ${GAR_APP_ID} removed by product-target-build.sh clean.
 SPI-NAND layout confirmed: ${GAR_IMX91S_NAND_LAYOUT_CONFIRMED:-0}
 EOF
     install -m 0644 "${clean_work}/bundle-info.txt" "${clean_next}/bundle-info.txt"
@@ -289,7 +286,7 @@ EOF
     trap - EXIT
     cleaned_artifact=1
   elif [[ -e "$artifact_root" ]]; then
-    echo "preserved artifact root not owned by the FRDM-IMX91S deployment: $artifact_root"
+    echo "preserved artifact root not owned by GarServoPet-IMX91S: $artifact_root"
   fi
   if [[ "$cleaned_artifact" == 1 ]]; then
     echo "removed ${GAR_APP_ID} application output and restored the reusable BSP/UUU overlay"
@@ -304,8 +301,8 @@ if [[ -e "$artifact_root" ]]; then
   [[ -d "$artifact_root" ]] || \
     die "artifact root exists and is not a directory: $artifact_root"
   if [[ -f "${artifact_root}/artifact.json" ]]; then
-    artifact_is_this_deployment || \
-      die "refusing to replace an artifact root owned by another deployment: $artifact_root"
+    artifact_is_this_target || \
+      die "refusing to replace an artifact root not owned by GarServoPet-IMX91S: $artifact_root"
   fi
 fi
 

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 capsule_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-repo_root="$(cd "${capsule_dir}/../../.." && pwd)"
+repo_root="$(cd "${capsule_dir}/../.." && pwd)"
 default_kernel_dir="${repo_root}/artifacts/from-codespace/pub/kernel"
 base_dtb="${GAR_IMX91S_BASE_DTB:-${default_kernel_dir}/imx91-11x11-frdm-imx91s.dtb}"
 overlay_source="${GAR_IMX91S_DT_OVERLAY:-${capsule_dir}/device-tree/imx91s-gar-servo-pet-i2c4-overlay.dtso}"
