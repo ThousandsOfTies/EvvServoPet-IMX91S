@@ -1,3 +1,5 @@
 /artifacts/
+/.imx91s-build/
+/.tools/
 /config/imx91s-uuu.env
 /config/frdm-imx91s.env

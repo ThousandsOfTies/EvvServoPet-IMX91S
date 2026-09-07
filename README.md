@@ -30,6 +30,8 @@ GarServoPet-IMX91S/
     gar-servo-pet/                # 共通Application Capsule submodule
     gar-tools/                    # 共通Target Pack submodule
   panel/                          # ブラウザシミュレータ
+  .imx91s-build/                  # local NXP Yocto source/build cache（Git対象外）
+  .tools/                         # local host tool cache（Git対象外）
 ```
 
 `scripts/product-target-build.sh` は固定値を設定して
@@ -77,6 +79,17 @@ scripts/product-target-build.sh
 
 hostに `aarch64-linux-gnu-gcc` がない場合は、既にlocal build済みの
 `gar-build-env:latest` imageを使用します。未確認imageをpullしません。
+
+`gar target build` が通常ビルドするのはApplication Capsuleと最終GAR artifactです。
+NXP Yocto BSPの全ビルドは、EULA同意、vendor source取得、大容量のdownload/build
+cache、長い実行時間を伴うため暗黙には実行しません。ローカルで調査・再生成に使う
+Yocto treeは `.imx91s-build`、UUUの一時取得物は `.tools` に置き、どちらもGitへ
+commitしません。正式な成果物入力は、同一BSP releaseから生成して
+`artifacts/from-codespace` へstageしたcomponent treeです。
+
+`.tools` 内の `uuu.exe` は保存場所であり、GARが自動選択する実行パスではありません。
+Windowsで `gar target deploy` を使うときは、host-nativeの `uuu` / `uuu.exe` を
+`PATH` から実行できる状態にします。
 
 ## GAR/UUU成果物
 
