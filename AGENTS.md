@@ -22,3 +22,12 @@ Product固有のhardware CSVや校正値を `sources/gar-tools/targets` に置�
 `gar target build` はApplication Capsuleをビルドし、準備済みの同一BSP releaseの
 componentへ重ねてGAR artifactを作ります。NXP EULA同意、vendor source取得、Yocto
 full build、host-native UUUの導入は通常のtarget buildへ暗黙に混ぜません。
+
+## Web simulator
+
+For any GAR App simulator, read `sources/gar-tools/AGENTS.md`
+before editing the panel. If the pinned copy lacks it, consult the latest
+gar-tools guide; update the pin when using newer shared components. Build
+reusable device UI and interactions as shared Web
+Components in `sources/gar-tools/web-simulator/components/`; keep Product
+mapping, bridge protocol, and commands in the Product adapter.
