@@ -64,10 +64,10 @@ if [[ -f "$target_local_config" ]]; then
 fi
 
 app_dir="$GAR_APP_ROOT"
-tools_dir="${repo_root}/${GAR_TOOLS_DIR:-sources/gar-tools}"
+tools_dir="${GAR_TOOLS_ROOT:?Product composition did not resolve gar-tools}"
 artifact_root_requested="${GAR_ARTIFACT_ROOT:-${repo_root}/artifacts/from-codespace}"
 build_image="${GAR_BUILD_IMAGE:-gar-build-env:latest}"
-target_cc="${TARGET_CC:-aarch64-linux-gnu-gcc}"
+target_cc="${TARGET_CC:-${GAR_BOARD_TARGET_CC:?missing board compiler}}"
 archive_tool="${repo_root}/scripts/overlay_archive.py"
 : "${GAR_IMX91S_FACTORY_SCRIPT_NAME:=Factory-uuu-gar-servo-pet.lst}"
 
@@ -104,7 +104,9 @@ esac
   die "this Product Target Capsule expects gar-servo-pet: $GAR_APP_ID"
 [[ "$GAR_TARGET_ARTIFACT_KIND" == "uuu-image-and-app" ]] || \
   die "deployment artifact kind must be uuu-image-and-app: $GAR_TARGET_ARTIFACT_KIND"
-[[ -f "$GAR_HARDWARE_BINDING" ]] || die "hardware binding is missing"
+if [[ "${1:-}" != clean ]]; then
+  [[ -f "$GAR_HARDWARE_BINDING" ]] || die "hardware binding is missing"
+fi
 [[ -f "$GAR_TARGET_ARTIFACT_MANIFEST" ]] || die "artifact manifest is missing"
 
 case "$app_dir" in
@@ -157,7 +159,7 @@ make_in_container() {
     -v "${repo_root}:/workspace" \
     -w "/workspace/${app_relative}" \
     "$build_image" \
-    make "${force[@]}" "$goal" TARGET_CC=aarch64-linux-gnu-gcc
+    make "${force[@]}" "$goal" TARGET_CC="$GAR_BOARD_TARGET_CC" TARGET_LDFLAGS="$GAR_BOARD_TARGET_LDFLAGS"
 }
 
 uuu_checksum_paths=(
@@ -307,7 +309,7 @@ if [[ -e "$artifact_root" ]]; then
 fi
 
 if command -v "$target_cc" >/dev/null 2>&1 && command -v make >/dev/null 2>&1; then
-  make -B -C "$app_dir" "$GAR_APP_BUILD_GOAL" TARGET_CC="$target_cc"
+  make -B -C "$app_dir" "$GAR_APP_BUILD_GOAL" TARGET_CC="$target_cc" TARGET_LDFLAGS="$GAR_BOARD_TARGET_LDFLAGS"
 else
   make_in_container "$GAR_APP_BUILD_GOAL"
 fi
@@ -318,7 +320,7 @@ app_binary="$GAR_APP_BINARY"
 verify_aarch64() {
   local binary="$1"
   if command -v readelf >/dev/null 2>&1; then
-    readelf -h "$binary" | grep -Eq 'Machine:[[:space:]]+AArch64'
+    readelf -h "$binary" | grep -Eq "Machine:[[:space:]]+${GAR_BOARD_ELF_MACHINE}"
     return
   fi
   require_build_container
@@ -327,7 +329,7 @@ verify_aarch64() {
     -v "${repo_root}:/workspace:ro" \
     "$build_image" \
     readelf -h "/workspace/${app_relative}/${app_binary_relative}" \
-    | grep -Eq 'Machine:[[:space:]]+AArch64'
+    | grep -Eq "Machine:[[:space:]]+${GAR_BOARD_ELF_MACHINE}"
 }
 verify_aarch64 "$app_binary" || die "application binary is not AArch64"
 
@@ -383,6 +385,8 @@ install -D -m 0644 \
 install -D -m 0644 \
   "$GAR_RUNTIME_SERVO_CONFIG" \
   "${app_package}/${GAR_APP_SERVO_CONFIG_DEST}"
+
+python3 "${repo_root}/tools/product.py" stage-board --output "${app_package}/board"
 
 python3 "$archive_tool" extract \
   --input "${artifact_root}/pub/rootfs/usr.local.tar.bz2" \

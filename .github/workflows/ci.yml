@@ -18,16 +18,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes device-tree-compiler gcc-aarch64-linux-gnu
+          python3 tools/product.py validate
           make check
           node --check panel/components/servo-model.mjs
           node --check panel/components/pca9685.js
           node --check panel/components/sg90.js
-          make -C sources/gar-servo-pet target-build
+          eval "$(python3 tools/product.py board-environment)"
+          make -C sources/gar-servo-pet target-build \
+            TARGET_CC="$GAR_BOARD_TARGET_CC" TARGET_LDFLAGS="$GAR_BOARD_TARGET_LDFLAGS"
           readelf -h sources/gar-servo-pet/build/target/gar-servoctl \
             | grep -Eq 'Machine:[[:space:]]+AArch64'
-          sources/gar-servo-pet/build/host/gar-servoctl \
-            --i2c-config hardware/i2c.csv \
-            --servo-config hardware/servo-calibration.csv validate
           test -f sources/gar-servo-pet/README.md
           test -f sources/gar-tools/README.md
           git submodule status --recursive

@@ -34,32 +34,18 @@ artifacts: build
 	fi
 
 check:
+	python3 tools/product.py validate
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s sources/board-frdm-imx91s/tests -v
 	bash -n scripts/*.sh scripts/target/*.sh \
 		scripts/target/device-tree/*.sh \
 		scripts/target/provisioning/uuu/*.sh \
 		config/frdm-imx91s.env.example config/imx91s-uuu.env.example
 	python3 -m json.tool config/artifact.json >/dev/null
-	python3 -m json.tool hardware/binding.json >/dev/null
 	python3 -m json.tool sources/gar-servo-pet/app.json >/dev/null
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
-	node --test tests/servo-model.test.mjs
+	node --test tests/servo-model.test.mjs tests/panel-demo.test.mjs tests/gamepad.test.mjs
 	tests/test_product_target_clean.sh
-	@if command -v cc >/dev/null 2>&1; then \
-		$(MAKE) -C sources/gar-servo-pet check; \
-	elif command -v docker >/dev/null 2>&1 && \
-	     docker image inspect "$(BUILD_IMAGE)" >/dev/null 2>&1; then \
-		docker run --rm --pull=never \
-			--user "$$(id -u):$$(id -g)" \
-			-v "$(CURDIR):/workspace" \
-			-w /workspace/sources/gar-servo-pet \
-			"$(BUILD_IMAGE)" make check; \
-	else \
-		echo "No host C compiler and no local $(BUILD_IMAGE) fallback" >&2; \
-		exit 1; \
-	fi
-	sources/gar-servo-pet/build/host/gar-servoctl \
-		--i2c-config hardware/i2c.csv \
-		--servo-config hardware/servo-calibration.csv validate
+	GAR_BUILD_IMAGE="$(BUILD_IMAGE)" bash tests/test_native_application.sh
 
 clean:
 	@if [ -x "$(PRODUCT_CLEAN_SCRIPT)" ]; then \

@@ -8,7 +8,10 @@ frdm_imx91s_uuu_init() {
 
   GAR_FRDM_IMX91S_CAPSULE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
   GAR_FRDM_IMX91S_REPO_ROOT="$(cd "${GAR_FRDM_IMX91S_CAPSULE_DIR}/../.." && pwd)"
-  GAR_FRDM_IMX91S_TARGET_UUU_ROOT="${GAR_FRDM_IMX91S_REPO_ROOT}/sources/gar-tools/targets/frdm-imx91s/provisioning/uuu"
+  local board_environment
+  board_environment="$(python3 "${GAR_FRDM_IMX91S_REPO_ROOT}/tools/product.py" board-environment)" || return
+  eval "$board_environment"
+  GAR_FRDM_IMX91S_TARGET_UUU_ROOT="${GAR_TOOLS_ROOT}/targets/frdm-imx91s/provisioning/uuu"
 
   if [[ -f "${GAR_FRDM_IMX91S_REPO_ROOT}/config/product.env" ]]; then
     # shellcheck disable=SC1091

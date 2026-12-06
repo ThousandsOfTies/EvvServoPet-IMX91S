@@ -1,5 +1,14 @@
 # GarServoPet-IMX91S
 
+ブラウザシミュレーション：[Motion Studio](panel/README.md)。Productルートで
+
+```sh
+python sources/gar-tools/web-simulator/serve.py --panel panel --port 8766
+```
+
+を実行し、ブラウザで http://127.0.0.1:8766 を開くと、VMなしで4サーボのデモを操作できます。
+
+
 GarServoPet の NXP FRDM-IMX91S 製品リポジトリです。1つのApplication Capsule
 `gar-servo-pet` と、1つの物理ターゲット `frdm-imx91s` を固定して構成します。
 
@@ -11,12 +20,14 @@ FRDM-IMX91Sだけに閉じています。
 
 ```text
 GarServoPet-IMX91S/
+  product.json                    # application / tools / board の構成宣言
+  tools/product.py                # offline検査と既存hookのadapter
   config/
     artifact.json                 # IMX91S用GAR/UUU成果物契約
     frdm-imx91s.env.example       # UUUとNAND安全設定
     product.env
   hardware/
-    binding.json                  # LPI2C4との固定binding
+    interfaces.csv               # LPI2C4のProduct要求
     i2c.csv                       # /dev/i2c-3 runtime設定
     connections.csv
     servo-calibration.csv
@@ -24,20 +35,38 @@ GarServoPet-IMX91S/
     product-target-build.sh       # GARから呼ばれる固定entrypoint
     target/
       package.sh
-      device-tree/
+      device-tree/                # Product policy -> board DTB tools
       provisioning/uuu/
   sources/
     gar-servo-pet/                # 共通Application Capsule submodule
     gar-tools/                    # 共通Target Pack submodule
+    board-frdm-imx91s/             # 基板・BSP・pinmuxのsubmodule
   panel/                          # ブラウザシミュレータ
   .imx91s-build/                  # local NXP Yocto source/build cache（Git対象外）
   .tools/                         # local host tool cache（Git対象外）
 ```
 
-`scripts/product-target-build.sh` は固定値を設定して
-`scripts/target/package.sh` を直接呼びます。Deployment Profile、
-`GAR_DEPLOYMENT`、dispatcher は使用しません。`GAR_TARGET` に
-`frdm-imx91s` 以外が渡された場合は構成ミスとして終了します。
+`product.json` が3つの独立したrepositoryと `nxp-linux-6.6-spinand` profileを
+選択します。board repositoryは
+[gar-board-frdm-imx91s](https://github.com/ThousandsOfTies/gar-board-frdm-imx91s) です。
+
+| 所有者 | 内容 |
+|---|---|
+| application | Cの制御、motion logic、CLI、application manifest |
+| gar-tools | GAR lifecycle、simulation device、UUU command templateとsafety gate |
+| board | NXP BSP/ABI/compiler、header I2C/pinmux、rail node、NAND geometry、UUU転送情報 |
+| Product | サーボ配線/channel/校正、I2C周波数とrailの有効化方針、成果物名、rootfs合成 |
+
+`scripts/product-target-build.sh` はcomponent宣言、app manifest、board profileから
+環境を生成し、既存の `scripts/target/package.sh` を呼びます。UUUのartifact契約と
+公開entrypointは保持しています。Deployment dispatcherやtarget selectorは追加しません。
+`GAR_TARGET` に `frdm-imx91s` 以外が渡された場合は構成ミスとして終了します。
+
+boardのregister値をProductへ複製するのではなく、共通hardware CSVから生成するI2C bindingの方針から
+board toolsがDevice Treeを生成・検証します。使用したprofile/policyと3つのcomponentの
+commitをapp payloadとrootfs overlayの `board/` に同梱します。SDKやlocal接続情報は
+配布物に含めません。従来のnative C/UUU合成hookを使用し、汎用compositionエンジンの
+build/packageへの移行は今回行っていません。
 
 ## セットアップと検証
 
@@ -46,6 +75,8 @@ git clone --recurse-submodules \
   https://github.com/ThousandsOfTies/GarServoPet-IMX91S.git
 cd GarServoPet-IMX91S
 make setup
+python3 tools/product.py describe
+python3 tools/product.py validate
 make check
 ```
 
@@ -115,9 +146,10 @@ artifacts/from-codespace/
   pub/mfgtools/fsl-image-mfgtool-initramfs-imx_mfgtools.cpio.zst
 ```
 
-再利用可能なboard protocol、NAND safety gate、command templateは
-`sources/gar-tools/targets/frdm-imx91s` が所有します。このProductのfilename、
-Device Tree、application overlay、出力先は `scripts/target` が所有します。
+再利用可能なUUU procedure、NAND safety gate、command templateは
+`sources/gar-tools/targets/frdm-imx91s` が所有します。基板のtransfer/layout/BSP定義は
+`sources/board-frdm-imx91s` が所有します。このProductのfilename、I2C/power policy、
+application overlay、出力先は `scripts/target` と `hardware` が所有します。
 
 既にbuild済みcomponentをstageする場合は次を使います。
 
@@ -130,7 +162,7 @@ scripts/stage-imx91s-uuu.sh --input-dir /path/to/built-components \
 
 ## Device TreeとI2C
 
-NXP base DTBでは40-pin headerのI2C4が無効です。このProductのoverlayはpin 3を
+NXP base DTBでは40-pin headerのI2C4が無効です。board profileから生成するoverlayはpin 3を
 LPI2C4 SDA、pin 5をLPI2C4 SCLに割り当て、100 kHzに設定します。またheaderの
 switched 3.3 V/5 V regulatorをLinux起動後も有効に保ちます。
 
@@ -153,6 +185,13 @@ aliasは `i2c3`、deviceは `/dev/i2c-3` です。
 PCA9685のlogicのみを3.3 Vへ接続します。4個のSG90のV+には十分な容量の別5 V
 電源を使い、FRDM boardと共通GNDにしてください。provision中は外部servo電源を
 切り、機構を無負荷にします。
+
+## 今回の構成変更の確認範囲
+
+`describe` / `validate` はオフライン検査です。board単体のDTB生成・検証、Productの
+配線照合、書き込み禁止のUUU artifact/rootfs合成をfixtureで試験します。fixtureのBSPや
+compiler stand-inは実機用成果物ではありません。実機への新たな書き込み、NXP BSP全ビルド、
+新しいBSP releaseの動作認定は行っていません。localのNAND確認フラグを自動変更しません。
 
 ## WSL2からのUUU
 
@@ -182,3 +221,5 @@ cd /opt/gar/apps/gar-servo-pet
 
 引数なしのservice modeは非駆動です。明示的な `probe` や動作命令を実行する前に
 配線と機構の安全を確認してください。
+
+VirtualBoxでCプログラムを動かす手順は [simulation/README.md](simulation/README.md) を参照してください。専用VMの操作画面は <http://127.0.0.1:8767/> です。

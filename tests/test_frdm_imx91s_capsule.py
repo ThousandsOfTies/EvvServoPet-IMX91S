@@ -10,18 +10,19 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CAPSULE = REPO_ROOT / "scripts" / "target"
-OVERLAY = CAPSULE / "device-tree" / "imx91s-gar-servo-pet-i2c4-overlay.dtso"
+BOARD = REPO_ROOT / "sources" / "board-frdm-imx91s"
 PUBLIC_DTB_BUILDER = REPO_ROOT / "scripts" / "build-imx91s-dtb.sh"
 PUBLIC_UUU_GENERATOR = REPO_ROOT / "scripts" / "generate-imx91s-uuu.sh"
 CANONICAL_CONFIG = REPO_ROOT / "config" / "frdm-imx91s.env.example"
 
 
 class FrdmImx91sCapsuleTests(unittest.TestCase):
-    def test_controller_sources_are_grouped_in_the_target_capsule(self) -> None:
+    def test_product_adapters_are_separate_from_board_pinmux(self) -> None:
         expected = (
             CAPSULE / "package.sh",
             CAPSULE / "device-tree" / "build.sh",
-            OVERLAY,
+            BOARD / "board.json",
+            BOARD / "tools" / "board.py",
             CAPSULE / "provisioning" / "uuu" / "common.sh",
             CAPSULE / "provisioning" / "uuu" / "generate.sh",
             CAPSULE / "provisioning" / "uuu" / "generate-dtb-update.sh",
@@ -29,6 +30,10 @@ class FrdmImx91sCapsuleTests(unittest.TestCase):
             CAPSULE / "provisioning" / "uuu" / "stage.sh",
         )
         self.assertTrue(all(path.is_file() for path in expected))
+        self.assertFalse((CAPSULE / "device-tree/imx91s-gar-servo-pet-i2c4-overlay.dtso").exists())
+        builder = (CAPSULE / "device-tree/build.sh").read_text(encoding="utf-8")
+        self.assertIn('"${GAR_BOARD_ROOT}/tools/board.py"', builder)
+        self.assertNotIn("40000b9e", builder)
         self.assertFalse(
             (REPO_ROOT / "hardware" / "devicetree" / "imx91s-i2c4-pca9685.dtso").exists()
         )
@@ -72,7 +77,7 @@ class FrdmImx91sCapsuleTests(unittest.TestCase):
         all(shutil.which(tool) for tool in ("dtc", "fdtoverlay", "fdtget")),
         "device-tree-compiler tools are unavailable",
     )
-    def test_public_builder_applies_capsule_owned_lpi2c4_overlay(self) -> None:
+    def test_public_builder_applies_board_pinmux_with_product_policy(self) -> None:
         base_source = """/dts-v1/;
 / {
     compatible = "fsl,imx91-11x11-frdm";

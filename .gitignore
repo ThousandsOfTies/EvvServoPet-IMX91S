@@ -3,3 +3,5 @@
 /.tools/
 /config/imx91s-uuu.env
 /config/frdm-imx91s.env
+__pycache__/
+/.gar/

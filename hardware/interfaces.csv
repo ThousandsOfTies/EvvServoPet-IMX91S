@@ -1,0 +1,2 @@
+id,component_id,runtime_name,controller,frequency_hz,logic_voltage_v,pin_group,keep_rails
+servo-bus,pca9685-1,pca9685-1,LPI2C4,100000,3.3,lpi2c4-gar-servo-pet-grp,exp-3v3;exp-5v

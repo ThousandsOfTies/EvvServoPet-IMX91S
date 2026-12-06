@@ -4,3 +4,6 @@
 [submodule "sources/gar-tools"]
 	path = sources/gar-tools
 	url = https://github.com/ThousandsOfTies/gar-tools
+[submodule "sources/board-frdm-imx91s"]
+	path = sources/board-frdm-imx91s
+	url = https://github.com/ThousandsOfTies/gar-board-frdm-imx91s.git

@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 test_root="$(mktemp -d /tmp/gar-product-clean-test.XXXXXX)"
 trap 'rm -rf -- "$test_root"' EXIT
+repo_root="${test_root}/product"
+python3 "${source_root}/tests/product_fixture.py" "$repo_root"
 
 bundle="${test_root}/from-codespace"
 overlay="${test_root}/overlay"
