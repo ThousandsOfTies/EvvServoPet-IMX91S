@@ -1,4 +1,18 @@
-# GarServoPet-IMX91S
+# EvvServoPet-IMX91S
+
+## Embedded Workbench
+
+Clone this repository with its submodules and install the Embedded Workbench
+Python package in Linux or WSL. From the Product root:
+
+```sh
+evv product validate
+evv product build
+```
+
+The target package was built using the existing FRDM-IMX91S BSP inputs. Supply those BSP inputs before packaging on a new machine. The build produces local artifacts.
+
+## GarServoPet-IMX91S
 
 ブラウザシミュレーション：[Motion Studio](panel/README.md)。Productルートで
 
