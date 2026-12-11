@@ -20,9 +20,10 @@ jobs:
           sudo apt-get install --yes device-tree-compiler gcc-aarch64-linux-gnu
           python3 tools/product.py validate
           make check
-          node --check panel/components/servo-model.mjs
-          node --check panel/components/pca9685.js
-          node --check panel/components/sg90.js
+          for component in servo-model.mjs pca9685.js sg90.js; do
+            node --check "sources/gar-servo-pet/simulation/panel/components/$component"
+            node --check "sources/gar-tools/web-simulator/components/$component"
+          done
           eval "$(python3 tools/product.py board-environment)"
           make -C sources/gar-servo-pet target-build \
             TARGET_CC="$GAR_BOARD_TARGET_CC" TARGET_LDFLAGS="$GAR_BOARD_TARGET_LDFLAGS"
