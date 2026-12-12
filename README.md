@@ -7,7 +7,6 @@ Python package in Linux or WSL. From the Product root:
 
 ```sh
 evv product validate
-evv product build
 evv product build --for simulation
 ```
 
@@ -18,7 +17,36 @@ evv product build --for simulation
 Arm64 Linux では、BSP パッケージに入れる静的リンクの App をビルドして
 シミュレーションに使います。
 
-The target package was built using the existing FRDM-IMX91S BSP inputs. Supply those BSP inputs before packaging on a new machine. The build produces local artifacts.
+### NXP 4.0 ZIP からのオフライン検証用ビルド
+
+[NXP FRDM-IMX91S の Software](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-IMX91S)
+から **FRDM-IMX91S Demo Images Rev 4.0** を取得します。アカウントとライセンスの
+手続きは NXP のサイトで行います。ZIP や展開した BSP は手元で管理し、Git に追加しません。
+
+Linux / WSL でサブモジュールを含む新規クローンを使います。Embedded Workbench、
+Python 3、make、AArch64 Linux GCC、binutils、device-tree-compiler、zstd、
+squashfs-tools（4.6.1 で確認）、[UUU 1.5.243](https://github.com/nxp-imx/mfgtools/releases/tag/uuu_1.5.243)
+を用意してください。UUU は PATH に置くか `GAR_UUU_BIN` に絶対パスを指定します。
+
+```bash
+evv product validate
+python3 scripts/prepare-imx91s-bsp.py /path/to/LF_v6.6.36-2.1.0_images_FRDM_4.0_IMX91S.zip
+GAR_ALLOW_UNCONFIRMED_UUU=1 GAR_VALIDATE_UUU=1 evv product build
+(cd artifacts/from-codespace && sha256sum -c checksums.sha256)
+```
+
+初回だけ ZIP を取り込みます。スクリプトは検証した ZIP の SHA-256 と一致することを
+確認し、必要なファイルだけを読み込みます。`artifacts/from-codespace` が既にあれば
+停止します。同じ入力で再ビルドするときは ZIP 取り込みを省略してください。
+
+- 共通 UUU テンプレートに合わせて RAM 起動用に SD 版、NAND 用に SPI-NAND 版の
+  U-Boot を使います。製造用 initramfs は U-Boot ヘッダーを保持します。
+- 同じ ZIP のベース DTB に Product の配線・電源設定を適用します。
+  Base rootfs を SquashFS に変換し、`/usr/local` を含むオーバーレイを準備します。
+  既存のパッケージ処理がアプリを `/opt/gar/apps/gar-servo-pet` に追加します。
+- 標準設定の `GAR_IMX91S_NAND_LAYOUT_CONFIRMED=0` のまま `uuu -dry` を実行します。
+  生成されるのは NAND 書き込みを禁止した検証用パッケージです。実機の起動、NAND 配置、
+  UBIFS 展開後の容量、サーボ動作は別途実機での確認が必要です。
 
 ## GarServoPet-IMX91S
 
@@ -41,7 +69,7 @@ FRDM-IMX91Sだけに閉じています。
 ## 構成
 
 ```text
-GarServoPet-IMX91S/
+EvvServoPet-IMX91S/
   product.json                    # application / tools / board の構成宣言
   tools/product.py                # offline検査と既存hookのadapter
   config/
@@ -94,8 +122,8 @@ build/packageへの移行は今回行っていません。
 
 ```bash
 git clone --recurse-submodules \
-  https://github.com/ThousandsOfTies/GarServoPet-IMX91S.git
-cd GarServoPet-IMX91S
+  https://github.com/ThousandsOfTies/EvvServoPet-IMX91S.git
+cd EvvServoPet-IMX91S
 make setup
 python3 tools/product.py describe
 python3 tools/product.py validate
