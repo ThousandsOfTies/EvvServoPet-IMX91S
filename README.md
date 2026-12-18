@@ -48,19 +48,19 @@ GAR_ALLOW_UNCONFIRMED_UUU=1 GAR_VALIDATE_UUU=1 evv product build
   生成されるのは NAND 書き込みを禁止した検証用パッケージです。実機の起動、NAND 配置、
   UBIFS 展開後の容量、サーボ動作は別途実機での確認が必要です。
 
-## GarServoPet-IMX91S
+## EvvServoPet-IMX91S
 
-ブラウザシミュレーション：[Motion Studio](https://github.com/ThousandsOfTies/gar-servo-pet/tree/c21facf036c8d4e1ff5423bf74502ff66942c816/simulation/panel)。Productルートで
+ブラウザシミュレーション：[Motion Studio](https://github.com/ThousandsOfTies/evv-app-servo-pet/tree/c21facf036c8d4e1ff5423bf74502ff66942c816/simulation/panel)。Productルートで
 
 ```sh
-python sources/gar-tools/web-simulator/serve.py --panel sources/gar-servo-pet/simulation/panel --port 8766
+python repos/tools/web-simulator/serve.py --panel repos/app/simulation/panel --port 8766
 ```
 
 を実行し、ブラウザで http://127.0.0.1:8766 を開くと、VMなしで4サーボのデモを操作できます。
 
 
 GarServoPet の NXP FRDM-IMX91S 製品リポジトリです。1つのApplication Capsule
-`gar-servo-pet` と、1つの物理ターゲット `frdm-imx91s` を固定して構成します。
+`evv-app-servo-pet` と、1つの物理ターゲット `frdm-imx91s` を固定して構成します。
 
 このリポジトリにはターゲット選択機能がありません。別のコントローラを使う
 製品構成は別リポジトリで管理します。Product の履歴、CI、設定、成果物は
@@ -87,23 +87,23 @@ EvvServoPet-IMX91S/
       package.sh
       device-tree/                # Product policy -> board DTB tools
       provisioning/uuu/
-  sources/
-    gar-servo-pet/                # 共通Application Capsule submodule
-    gar-tools/                    # 共通Target Pack submodule
-    board-frdm-imx91s/             # 基板・BSP・pinmuxのsubmodule
-  sources/gar-servo-pet/simulation/panel/  # 共通 Motion Studio
+  repos/
+    app/                              # 共通Application Capsule submodule
+    tools/                        # 共通Target Pack submodule
+    board/                         # 基板・BSP・pinmuxのsubmodule
+  repos/app/simulation/panel/  # 共通 Motion Studio
   .imx91s-build/                  # local NXP Yocto source/build cache（Git対象外）
   .tools/                         # local host tool cache（Git対象外）
 ```
 
 `product.json` が3つの独立したrepositoryと `nxp-linux-6.6-spinand` profileを
 選択します。board repositoryは
-[gar-board-frdm-imx91s](https://github.com/ThousandsOfTies/gar-board-frdm-imx91s) です。
+[evv-board-frdm-imx91s](https://github.com/ThousandsOfTies/evv-board-frdm-imx91s) です。
 
 | 所有者 | 内容 |
 |---|---|
 | application | Cの制御、motion logic、CLI、application manifest |
-| gar-tools | GAR lifecycle、simulation device、UUU command templateとsafety gate |
+| evv-tools | GAR lifecycle、simulation device、UUU command templateとsafety gate |
 | board | NXP BSP/ABI/compiler、header I2C/pinmux、rail node、NAND geometry、UUU転送情報 |
 | Product | サーボ配線/channel/校正、I2C周波数とrailの有効化方針、成果物名、rootfs合成 |
 
@@ -159,7 +159,7 @@ scripts/product-target-build.sh
 ```
 
 hostに `aarch64-linux-gnu-gcc` がない場合は、既にlocal build済みの
-`gar-build-env:latest` imageを使用します。未確認imageをpullしません。
+`evv-build-env:latest` imageを使用します。未確認imageをpullしません。
 
 `gar target build` が通常ビルドするのはApplication Capsuleと最終GAR artifactです。
 NXP Yocto BSPの全ビルドは、EULA同意、vendor source取得、大容量のdownload/build
@@ -197,8 +197,8 @@ artifacts/from-codespace/
 ```
 
 再利用可能なUUU procedure、NAND safety gate、command templateは
-`sources/gar-tools/targets/frdm-imx91s` が所有します。基板のtransfer/layout/BSP定義は
-`sources/board-frdm-imx91s` が所有します。このProductのfilename、I2C/power policy、
+`repos/tools/targets/frdm-imx91s` が所有します。基板のtransfer/layout/BSP定義は
+`repos/board` が所有します。このProductのfilename、I2C/power policy、
 application overlay、出力先は `scripts/target` と `hardware` が所有します。
 
 既にbuild済みcomponentをstageする場合は次を使います。

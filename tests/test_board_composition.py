@@ -37,7 +37,7 @@ class BoardCompositionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'I2C binding'):
                 product.load(root)
             binding.write_text(original)
-            board = root / 'sources/board-frdm-imx91s/board.json'
+            board = root / 'repos/board/board.json'
             data = json.loads(board.read_text())
             data['id'] = 'lyra-plus'
             board.write_text(json.dumps(data))
@@ -48,7 +48,7 @@ class BoardCompositionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.fixture(root)
-            path = root / 'sources/board-frdm-imx91s/profiles/nxp-linux-6.6-spinand.json'
+            path = root / 'repos/board/profiles/nxp-linux-6.6-spinand.json'
             data = json.loads(path.read_text())
             data['uuu']['partitions'][0]['size'] += 4096
             data['uuu']['partitions'][1]['size'] -= 4096
@@ -60,7 +60,7 @@ class BoardCompositionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.fixture(root)
-            path = root / 'sources/board-frdm-imx91s/profiles/nxp-linux-6.6-spinand.json'
+            path = root / 'repos/board/profiles/nxp-linux-6.6-spinand.json'
             data = json.loads(path.read_text())
             data['uuu']['environment']['GAR_UUU_TRANSFER_TIMEOUT_MS'] = '41000'
             path.write_text(json.dumps(data))

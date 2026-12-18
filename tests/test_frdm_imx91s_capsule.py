@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CAPSULE = REPO_ROOT / "scripts" / "target"
-BOARD = REPO_ROOT / "sources" / "board-frdm-imx91s"
+BOARD = REPO_ROOT / "repos" / "board"
 PUBLIC_DTB_BUILDER = REPO_ROOT / "scripts" / "build-imx91s-dtb.sh"
 PUBLIC_UUU_GENERATOR = REPO_ROOT / "scripts" / "generate-imx91s-uuu.sh"
 CANONICAL_CONFIG = REPO_ROOT / "config" / "frdm-imx91s.env.example"

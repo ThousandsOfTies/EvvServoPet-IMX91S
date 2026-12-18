@@ -1,14 +1,14 @@
-# GarServoPet-IMX91S Agent Rules
+# EvvServoPet-IMX91S Agent Rules
 
-このリポジトリは `gar-servo-pet` applicationと `frdm-imx91s` targetを固定した
+このリポジトリは `evv-app-servo-pet` applicationと `frdm-imx91s` targetを固定した
 Product rootです。別の物理targetを追加せず、別Product repositoryとして作成して
 ください。Deployment dispatcherやtarget selectorを再導入しないでください。
 
 ## Ownership
 
-- `sources/gar-servo-pet`: application behaviorとmotion logic
-- `sources/gar-tools`: reusable target/simulation tooling
-- `sources/board-frdm-imx91s`: board/BSP identity, compiler defaults, resource
+- `repos/app`: application behaviorとmotion logic
+- `repos/tools`: reusable target/simulation tooling
+- `repos/board`: board/BSP identity, compiler defaults, resource
   inventory, pinmux, rail nodes and UUU transfer/layout facts
 - `product.json`: three pinned components and the selected board/OS profile
 - `tools/product.py`: offline composition validation and existing-hook adapter
@@ -18,7 +18,7 @@ Product rootです。別の物理targetを追加せず、別Product repository�
 - `.imx91s-build`: NXP Yocto source、download、build cache。local生成物でcommitしない
 - `.tools`: UUUなどのhost toolを一時保存するlocal cache。commitしない
 
-Product固有のhardware CSVや校正値を `sources/gar-tools/targets` に置かないで
+Product固有のhardware CSVや校正値を `repos/tools/targets` に置かないで
 ください。ピンのregister値やBSP/compiler/partition定義はboard側に置き、
 Productの配線用途・周波数・rail有効化方針とは分離します。UUUの共通procedureと
 safety gateは引き続きgar-toolsが所有します。
@@ -32,11 +32,11 @@ full build、host-native UUUの導入は通常のtarget buildへ暗黙に混ぜ�
 
 ## Web simulator
 
-For any GAR App simulator, read `sources/gar-tools/AGENTS.md`
+For any GAR App simulator, read `repos/tools/AGENTS.md`
 before editing the panel. If the pinned copy lacks it, consult the latest
-gar-tools guide; update the pin when using newer shared components. Build
+evv-tools guide; update the pin when using newer shared components. Build
 reusable device UI and interactions as shared Web
-Components in `sources/gar-tools/web-simulator/components/`; keep Product
+Components in `repos/tools/web-simulator/components/`; keep Product
 mapping, bridge protocol, and commands in the Product adapter.
 
 ## Declared build recipes

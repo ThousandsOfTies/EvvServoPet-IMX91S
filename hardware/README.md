@@ -1,4 +1,4 @@
-# GarServoPet-IMX91S hardware
+# EvvServoPet-IMX91S hardware
 
 このディレクトリは、FRDM-IMX91S版GarServoPet固有の配線と機械校正を所有します。
 
@@ -14,7 +14,7 @@
 
 NXP pinmux実装は
 `scripts/target/device-tree/imx91s-gar-servo-pet-i2c4-overlay.dtso` に隔離されて
-います。Product固有のCSVや校正値を `sources/gar-tools/targets` に置かないで
+います。Product固有のCSVや校正値を `repos/tools/targets` に置かないで
 ください。
 
 servo V+はcontroller boardとは別の5 V電源を使い、GNDのみ共有します。実機で

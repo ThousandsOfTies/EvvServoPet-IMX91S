@@ -1,4 +1,4 @@
-name: GarServoPet IMX91S CI
+name: EvvServoPet IMX91S CI
 
 on:
   push:
@@ -21,14 +21,14 @@ jobs:
           python3 tools/product.py validate
           make check
           for component in servo-model.mjs pca9685.js sg90.js; do
-            node --check "sources/gar-servo-pet/simulation/panel/components/$component"
-            node --check "sources/gar-tools/web-simulator/components/$component"
+            node --check "repos/app/simulation/panel/components/$component"
+            node --check "repos/tools/web-simulator/components/$component"
           done
           eval "$(python3 tools/product.py board-environment)"
-          make -C sources/gar-servo-pet target-build \
+          make -C repos/app target-build \
             TARGET_CC="$GAR_BOARD_TARGET_CC" TARGET_LDFLAGS="$GAR_BOARD_TARGET_LDFLAGS"
-          readelf -h sources/gar-servo-pet/build/target/gar-servoctl \
+          readelf -h repos/app/build/target/gar-servoctl \
             | grep -Eq 'Machine:[[:space:]]+AArch64'
-          test -f sources/gar-servo-pet/README.md
-          test -f sources/gar-tools/README.md
+          test -f repos/app/README.md
+          test -f repos/tools/README.md
           git submodule status --recursive

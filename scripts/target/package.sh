@@ -64,7 +64,7 @@ if [[ -f "$target_local_config" ]]; then
 fi
 
 app_dir="$GAR_APP_ROOT"
-tools_dir="${GAR_TOOLS_ROOT:?Product composition did not resolve gar-tools}"
+tools_dir="${GAR_TOOLS_ROOT:?Product composition did not resolve evv-tools}"
 artifact_root_requested="${GAR_ARTIFACT_ROOT:-${repo_root}/artifacts/from-codespace}"
 build_image="${GAR_BUILD_IMAGE:-gar-build-env:latest}"
 target_cc="${TARGET_CC:-${GAR_BOARD_TARGET_CC:?missing board compiler}}"
@@ -120,7 +120,7 @@ esac
 uuu_stage="${tools_dir}/targets/frdm-imx91s/provisioning/uuu/stage.sh"
 
 [[ -d "$app_dir" ]] || die "missing application submodule: $app_dir"
-[[ -d "$tools_dir" ]] || die "missing gar-tools submodule: $tools_dir"
+[[ -d "$tools_dir" ]] || die "missing evv-tools submodule: $tools_dir"
 [[ -x "$uuu_stage" ]] || die "FRDM-IMX91S staging tool is missing: $uuu_stage"
 [[ -f "${app_dir}/Makefile" ]] || die "application Makefile is missing: ${app_dir}/Makefile"
 [[ -f "$GAR_APP_ENTRYPOINT" ]] || die "application entrypoint is missing: $GAR_APP_ENTRYPOINT"

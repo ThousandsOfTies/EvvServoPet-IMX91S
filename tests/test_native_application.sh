@@ -9,7 +9,7 @@ from pathlib import Path
 import shutil
 import sys
 root, output = map(Path, sys.argv[1:])
-shutil.copytree(root / 'sources/gar-servo-pet', output / 'app',
+shutil.copytree(root / 'repos/app', output / 'app',
                 ignore=shutil.ignore_patterns('.git', 'build', '__pycache__'))
 shutil.copytree(root / 'hardware', output / 'hardware')
 # Match a Linux checkout when the source tree was checked out with CRLF on
