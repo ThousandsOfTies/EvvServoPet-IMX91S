@@ -22,8 +22,8 @@ frdm_imx91s_uuu_init() {
   local local_config
   local legacy_local_config
   local selected_config
-  default_config="${GAR_TARGET_DEFAULT_CONFIG:-${GAR_FRDM_IMX91S_REPO_ROOT}/config/frdm-imx91s.env.example}"
-  local_config="${GAR_TARGET_LOCAL_CONFIG:-${GAR_FRDM_IMX91S_REPO_ROOT}/config/frdm-imx91s.env}"
+  default_config="${EVV_TARGET_DEFAULT_CONFIG:-${GAR_FRDM_IMX91S_REPO_ROOT}/config/frdm-imx91s.env.example}"
+  local_config="${EVV_TARGET_LOCAL_CONFIG:-${GAR_FRDM_IMX91S_REPO_ROOT}/config/frdm-imx91s.env}"
   legacy_local_config="${GAR_FRDM_IMX91S_REPO_ROOT}/config/imx91s-uuu.env"
 
   if [[ ! -f "$default_config" ]]; then

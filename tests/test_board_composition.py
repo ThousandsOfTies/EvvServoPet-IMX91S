@@ -22,8 +22,8 @@ class BoardCompositionTests(unittest.TestCase):
         data, components, board, profile, app, binding, policy, _ = product.load()
         self.assertEqual({'application', 'tools', 'board'}, set(components))
         values = product.environment(entry=True)
-        self.assertEqual('aarch64-linux-gnu-gcc', values['GAR_BOARD_TARGET_CC'])
-        self.assertEqual('-static', values['GAR_BOARD_TARGET_LDFLAGS'])
+        self.assertEqual('aarch64-linux-gnu-gcc', values['EVV_BOARD_TARGET_CC'])
+        self.assertEqual('-static', values['EVV_BOARD_TARGET_LDFLAGS'])
         self.assertEqual(str(components['application']), values['GAR_APP_ROOT'])
         self.assertNotIn('GAR_IMX91S_NAND_LAYOUT_CONFIRMED', values)
 

@@ -31,7 +31,7 @@ squashfs-tools（4.6.1 で確認）、[UUU 1.5.243](https://github.com/nxp-imx/m
 ```bash
 evv product validate
 python3 scripts/prepare-imx91s-bsp.py /path/to/LF_v6.6.36-2.1.0_images_FRDM_4.0_IMX91S.zip
-GAR_ALLOW_UNCONFIRMED_UUU=1 GAR_VALIDATE_UUU=1 evv product build
+GAR_ALLOW_UNCONFIRMED_UUU=1 EVV_VALIDATE_UUU=1 evv product build
 (cd artifacts/from-codespace && sha256sum -c checksums.sha256)
 ```
 

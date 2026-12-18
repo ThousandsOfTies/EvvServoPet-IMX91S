@@ -29,10 +29,10 @@ def build():
         values = json.loads(subprocess.check_output([
             sys.executable, str(ROOT / "tools/product.py"), "build-environment",
         ], text=True))
-        source = Path(values["GAR_APP_BINARY"])
-        goal = values["GAR_APP_BUILD_GOAL"]
-        flags = [f"TARGET_CC={os.environ.get('TARGET_CC', values['GAR_BOARD_TARGET_CC'])}",
-                 f"TARGET_LDFLAGS={values['GAR_BOARD_TARGET_LDFLAGS']}"]
+        source = Path(values["EVV_APP_BINARY"])
+        goal = values["EVV_APP_BUILD_GOAL"]
+        flags = [f"TARGET_CC={os.environ.get('TARGET_CC', values['EVV_BOARD_TARGET_CC'])}",
+                 f"TARGET_LDFLAGS={values['EVV_BOARD_TARGET_LDFLAGS']}"]
     else:
         source = APP / "build/host/gar-servoctl"
         goal = "host-build"
@@ -53,10 +53,10 @@ def run():
         sim.launch([
             sys.executable, str(ROOT / PRODUCT["simulation"]["native_artifact"]["entrypoint"]),
         ], env={
-            "GAR_PRODUCT_ROOT": str(ROOT),
-            "GAR_SERVOCTL": str(CONTROL),
-            "GAR_SERVO_STOP_FILE": str(sim.directory / "servo.stop"),
-            "GAR_BUILD_ID": build_id,
+            "EVV_PRODUCT_ROOT": str(ROOT),
+            "EVV_SERVOCTL": str(CONTROL),
+            "EVV_SERVO_STOP_FILE": str(sim.directory / "servo.stop"),
+            "EVV_BUILD_ID": build_id,
         })
         until(lambda: healthy(HEALTH), children=sim.children)
         sim.wait()

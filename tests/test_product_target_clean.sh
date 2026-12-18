@@ -76,7 +76,7 @@ before="$(sha256sum \
   "${bundle}/pub/rootfs/usr.local.tar.bz2" \
   "${bundle}/artifact.json" \
   "${bundle}/files/gar-servo-pet/run")"
-if GAR_ARTIFACT_ROOT="$bundle" \
+if EVV_ARTIFACT_ROOT="$bundle" \
   "${repo_root}/scripts/product-target-build.sh" clean \
   >"${test_root}/expected-failure.log" 2>&1; then
   echo "FAIL: malformed overlay cleanup unexpectedly succeeded" >&2

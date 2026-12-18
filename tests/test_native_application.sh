@@ -22,7 +22,7 @@ if command -v cc >/dev/null 2>&1; then
   "$work/app/build/host/gar-servoctl" --i2c-config "$work/hardware/i2c.csv" \
     --servo-config "$work/hardware/servo-calibration.csv" validate
 else
-  image="${GAR_BUILD_IMAGE:-gar-build-env:latest}"
+  image="${EVV_BUILD_IMAGE:-gar-build-env:latest}"
   docker image inspect "$image" >/dev/null
   docker run --rm --pull=never --user "$(id -u):$(id -g)" \
     --volume "$work:/work" --workdir /work/app "$image" sh -eu -c '

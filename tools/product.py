@@ -105,26 +105,26 @@ def environment(root=ROOT, *, entry=False, generate_binding=True):
     root = Path(root).resolve()
     data, components, board, profile, app, binding, policy, board_tools = load(root)
     values = board_tools.environment(profile)
-    values.update(GAR_PRODUCT_ROOT=str(root), GAR_BOARD_ROOT=str(components["board"]), GAR_BOARD_PROFILE=data["board_profile"], GAR_TOOLS_ROOT=str(components["tools"]))
+    values.update(EVV_PRODUCT_ROOT=str(root), EVV_BOARD_ROOT=str(components["board"]), EVV_BOARD_PROFILE=data["board_profile"], GAR_TOOLS_ROOT=str(components["tools"]))
     if not entry:
         return values
     application, runtime, deployment = components["application"], app["runtime"], data["deployment"]
     values.update({
-        "GAR_PRODUCT_ID": app["id"], "GAR_TARGET": board["target_id"],
-        "GAR_TARGET_ARTIFACT_KIND": deployment["artifact_kind"],
-        "GAR_TARGET_ARTIFACT_MANIFEST": str(root / deployment["manifest"]),
-        "GAR_TARGET_DEFAULT_CONFIG": str(root / deployment["default_config"]),
-        "GAR_TARGET_LOCAL_CONFIG": str(root / deployment["local_config"]),
-        "GAR_APP_ID": app["id"], "GAR_APP_MANIFEST": str(application / "app.json"),
-        "GAR_APP_ROOT": str(application), "GAR_APP_BUILD_GOAL": app["build"]["goal"],
-        "GAR_APP_BINARY": str(application / app["build"]["binary"]), "GAR_APP_BINARY_NAME": app["build"]["artifact_name"],
-        "GAR_APP_ENTRYPOINT": str(application / runtime["entrypoint"]), "GAR_APP_ENTRYPOINT_NAME": runtime["entrypoint"],
-        "GAR_APP_README": str(application / runtime["readme"]), "GAR_APP_INSTALL_DIR": runtime["install_dir"],
-        "GAR_HARDWARE_BINDING": str(_generated_binding(root,data,board["target_id"]) if generate_binding else root/'.gar/composition/i2c-binding.json'),
+        "EVV_PRODUCT_ID": app["id"], "GAR_TARGET": board["target_id"],
+        "EVV_TARGET_ARTIFACT_KIND": deployment["artifact_kind"],
+        "EVV_TARGET_ARTIFACT_MANIFEST": str(root / deployment["manifest"]),
+        "EVV_TARGET_DEFAULT_CONFIG": str(root / deployment["default_config"]),
+        "EVV_TARGET_LOCAL_CONFIG": str(root / deployment["local_config"]),
+        "GAR_APP_ID": app["id"], "EVV_APP_MANIFEST": str(application / "app.json"),
+        "GAR_APP_ROOT": str(application), "EVV_APP_BUILD_GOAL": app["build"]["goal"],
+        "EVV_APP_BINARY": str(application / app["build"]["binary"]), "EVV_APP_BINARY_NAME": app["build"]["artifact_name"],
+        "EVV_APP_ENTRYPOINT": str(application / runtime["entrypoint"]), "EVV_APP_ENTRYPOINT_NAME": runtime["entrypoint"],
+        "EVV_APP_README": str(application / runtime["readme"]), "EVV_APP_INSTALL_DIR": runtime["install_dir"],
+        "EVV_HARDWARE_BINDING": str(_generated_binding(root,data,board["target_id"]) if generate_binding else root/'.gar/composition/i2c-binding.json'),
     })
     for name, key in (("I2C", "i2c"), ("CONNECTIONS", "connections"), ("SERVO", "servo_calibration")):
-        values[f"GAR_APP_{name}_CONFIG_DEST"] = runtime["configuration"][key]
-        values[f"GAR_RUNTIME_{name}_CONFIG"] = str(root / data["hardware"][key])
+        values[f"EVV_APP_{name}_CONFIG_DEST"] = runtime["configuration"][key]
+        values[f"EVV_RUNTIME_{name}_CONFIG"] = str(root / data["hardware"][key])
     return values
 
 

@@ -5,42 +5,42 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-: "${GAR_PRODUCT_ID:?fixed Product entrypoint did not set GAR_PRODUCT_ID}"
+: "${EVV_PRODUCT_ID:?fixed Product entrypoint did not set EVV_PRODUCT_ID}"
 : "${GAR_TARGET:?fixed Product entrypoint did not set GAR_TARGET}"
-: "${GAR_TARGET_ARTIFACT_KIND:?fixed Product entrypoint did not set GAR_TARGET_ARTIFACT_KIND}"
-: "${GAR_TARGET_ARTIFACT_MANIFEST:?fixed Product entrypoint did not set GAR_TARGET_ARTIFACT_MANIFEST}"
-: "${GAR_TARGET_DEFAULT_CONFIG:?fixed Product entrypoint did not set GAR_TARGET_DEFAULT_CONFIG}"
-: "${GAR_TARGET_LOCAL_CONFIG:?fixed Product entrypoint did not set GAR_TARGET_LOCAL_CONFIG}"
+: "${EVV_TARGET_ARTIFACT_KIND:?fixed Product entrypoint did not set EVV_TARGET_ARTIFACT_KIND}"
+: "${EVV_TARGET_ARTIFACT_MANIFEST:?fixed Product entrypoint did not set EVV_TARGET_ARTIFACT_MANIFEST}"
+: "${EVV_TARGET_DEFAULT_CONFIG:?fixed Product entrypoint did not set EVV_TARGET_DEFAULT_CONFIG}"
+: "${EVV_TARGET_LOCAL_CONFIG:?fixed Product entrypoint did not set EVV_TARGET_LOCAL_CONFIG}"
 : "${GAR_APP_ID:?fixed Product entrypoint did not set GAR_APP_ID}"
-: "${GAR_APP_MANIFEST:?fixed Product entrypoint did not set GAR_APP_MANIFEST}"
+: "${EVV_APP_MANIFEST:?fixed Product entrypoint did not set EVV_APP_MANIFEST}"
 : "${GAR_APP_ROOT:?fixed Product entrypoint did not set GAR_APP_ROOT}"
-: "${GAR_APP_BUILD_GOAL:?fixed Product entrypoint did not set GAR_APP_BUILD_GOAL}"
-: "${GAR_APP_BINARY:?fixed Product entrypoint did not set GAR_APP_BINARY}"
-: "${GAR_APP_BINARY_NAME:?fixed Product entrypoint did not set GAR_APP_BINARY_NAME}"
-: "${GAR_APP_ENTRYPOINT:?fixed Product entrypoint did not set GAR_APP_ENTRYPOINT}"
-: "${GAR_APP_ENTRYPOINT_NAME:?fixed Product entrypoint did not set GAR_APP_ENTRYPOINT_NAME}"
-: "${GAR_APP_README:?fixed Product entrypoint did not set GAR_APP_README}"
-: "${GAR_APP_INSTALL_DIR:?fixed Product entrypoint did not set GAR_APP_INSTALL_DIR}"
-: "${GAR_APP_I2C_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_I2C_CONFIG_DEST}"
-: "${GAR_APP_CONNECTIONS_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_CONNECTIONS_CONFIG_DEST}"
-: "${GAR_APP_SERVO_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_SERVO_CONFIG_DEST}"
-: "${GAR_HARDWARE_BINDING:?fixed Product entrypoint did not set GAR_HARDWARE_BINDING}"
-: "${GAR_RUNTIME_I2C_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_I2C_CONFIG}"
-: "${GAR_RUNTIME_CONNECTIONS_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_CONNECTIONS_CONFIG}"
-: "${GAR_RUNTIME_SERVO_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_SERVO_CONFIG}"
+: "${EVV_APP_BUILD_GOAL:?fixed Product entrypoint did not set EVV_APP_BUILD_GOAL}"
+: "${EVV_APP_BINARY:?fixed Product entrypoint did not set EVV_APP_BINARY}"
+: "${EVV_APP_BINARY_NAME:?fixed Product entrypoint did not set EVV_APP_BINARY_NAME}"
+: "${EVV_APP_ENTRYPOINT:?fixed Product entrypoint did not set EVV_APP_ENTRYPOINT}"
+: "${EVV_APP_ENTRYPOINT_NAME:?fixed Product entrypoint did not set EVV_APP_ENTRYPOINT_NAME}"
+: "${EVV_APP_README:?fixed Product entrypoint did not set EVV_APP_README}"
+: "${EVV_APP_INSTALL_DIR:?fixed Product entrypoint did not set EVV_APP_INSTALL_DIR}"
+: "${EVV_APP_I2C_CONFIG_DEST:?fixed Product entrypoint did not set EVV_APP_I2C_CONFIG_DEST}"
+: "${EVV_APP_CONNECTIONS_CONFIG_DEST:?fixed Product entrypoint did not set EVV_APP_CONNECTIONS_CONFIG_DEST}"
+: "${EVV_APP_SERVO_CONFIG_DEST:?fixed Product entrypoint did not set EVV_APP_SERVO_CONFIG_DEST}"
+: "${EVV_HARDWARE_BINDING:?fixed Product entrypoint did not set EVV_HARDWARE_BINDING}"
+: "${EVV_RUNTIME_I2C_CONFIG:?fixed Product entrypoint did not set EVV_RUNTIME_I2C_CONFIG}"
+: "${EVV_RUNTIME_CONNECTIONS_CONFIG:?fixed Product entrypoint did not set EVV_RUNTIME_CONNECTIONS_CONFIG}"
+: "${EVV_RUNTIME_SERVO_CONFIG:?fixed Product entrypoint did not set EVV_RUNTIME_SERVO_CONFIG}"
 
 # Target-local settings may tune UUU, but cannot replace the fixed
 # Product/application/target composition.
-readonly GAR_PRODUCT_ID GAR_TARGET
-readonly GAR_TARGET_ARTIFACT_KIND GAR_TARGET_ARTIFACT_MANIFEST
-readonly GAR_TARGET_DEFAULT_CONFIG GAR_TARGET_LOCAL_CONFIG
-readonly GAR_APP_ID GAR_APP_MANIFEST GAR_APP_ROOT GAR_APP_BUILD_GOAL
-readonly GAR_APP_BINARY GAR_APP_BINARY_NAME GAR_APP_ENTRYPOINT
-readonly GAR_APP_ENTRYPOINT_NAME GAR_APP_README GAR_APP_INSTALL_DIR
-readonly GAR_APP_I2C_CONFIG_DEST GAR_APP_CONNECTIONS_CONFIG_DEST
-readonly GAR_APP_SERVO_CONFIG_DEST
-readonly GAR_HARDWARE_BINDING GAR_RUNTIME_I2C_CONFIG
-readonly GAR_RUNTIME_CONNECTIONS_CONFIG GAR_RUNTIME_SERVO_CONFIG
+readonly EVV_PRODUCT_ID GAR_TARGET
+readonly EVV_TARGET_ARTIFACT_KIND EVV_TARGET_ARTIFACT_MANIFEST
+readonly EVV_TARGET_DEFAULT_CONFIG EVV_TARGET_LOCAL_CONFIG
+readonly GAR_APP_ID EVV_APP_MANIFEST GAR_APP_ROOT EVV_APP_BUILD_GOAL
+readonly EVV_APP_BINARY EVV_APP_BINARY_NAME EVV_APP_ENTRYPOINT
+readonly EVV_APP_ENTRYPOINT_NAME EVV_APP_README EVV_APP_INSTALL_DIR
+readonly EVV_APP_I2C_CONFIG_DEST EVV_APP_CONNECTIONS_CONFIG_DEST
+readonly EVV_APP_SERVO_CONFIG_DEST
+readonly EVV_HARDWARE_BINDING EVV_RUNTIME_I2C_CONFIG
+readonly EVV_RUNTIME_CONNECTIONS_CONFIG EVV_RUNTIME_SERVO_CONFIG
 
 # The target-id based filename is canonical. Preserve an existing local
 # config/imx91s-uuu.env until the operator chooses to rename it.
@@ -48,7 +48,7 @@ legacy_target_local_config="${repo_root}/config/imx91s-uuu.env"
 if [[ -n "${GAR_IMX91S_UUU_CONFIG:-}" ]]; then
   target_local_config="$GAR_IMX91S_UUU_CONFIG"
 else
-  target_local_config="$GAR_TARGET_LOCAL_CONFIG"
+  target_local_config="$EVV_TARGET_LOCAL_CONFIG"
 fi
 if [[ -z "${GAR_IMX91S_UUU_CONFIG:-}" && \
       ! -f "$target_local_config" && \
@@ -57,7 +57,7 @@ if [[ -z "${GAR_IMX91S_UUU_CONFIG:-}" && \
 fi
 
 # shellcheck disable=SC1090
-source "$GAR_TARGET_DEFAULT_CONFIG"
+source "$EVV_TARGET_DEFAULT_CONFIG"
 if [[ -f "$target_local_config" ]]; then
   # shellcheck disable=SC1090
   source "$target_local_config"
@@ -65,9 +65,9 @@ fi
 
 app_dir="$GAR_APP_ROOT"
 tools_dir="${GAR_TOOLS_ROOT:?Product composition did not resolve evv-tools}"
-artifact_root_requested="${GAR_ARTIFACT_ROOT:-${repo_root}/artifacts/from-codespace}"
-build_image="${GAR_BUILD_IMAGE:-gar-build-env:latest}"
-target_cc="${TARGET_CC:-${GAR_BOARD_TARGET_CC:?missing board compiler}}"
+artifact_root_requested="${EVV_ARTIFACT_ROOT:-${repo_root}/artifacts/from-codespace}"
+build_image="${EVV_BUILD_IMAGE:-gar-build-env:latest}"
+target_cc="${TARGET_CC:-${EVV_BOARD_TARGET_CC:?missing board compiler}}"
 archive_tool="${repo_root}/scripts/overlay_archive.py"
 : "${GAR_IMX91S_FACTORY_SCRIPT_NAME:=Factory-uuu-gar-servo-pet.lst}"
 
@@ -91,31 +91,31 @@ esac
 case "$artifact_root" in
   "${repo_root}/"*|/tmp/gar-*) ;;
   *)
-    [[ "${GAR_ALLOW_EXTERNAL_ARTIFACT_ROOT:-0}" == 1 ]] || \
-      die "external artifact root requires GAR_ALLOW_EXTERNAL_ARTIFACT_ROOT=1: $artifact_root"
+    [[ "${EVV_ALLOW_EXTERNAL_ARTIFACT_ROOT:-0}" == 1 ]] || \
+      die "external artifact root requires EVV_ALLOW_EXTERNAL_ARTIFACT_ROOT=1: $artifact_root"
     ;;
 esac
 
 [[ "$GAR_TARGET" == "frdm-imx91s" ]] || \
   die "deployment target must be frdm-imx91s: $GAR_TARGET"
-[[ "$GAR_PRODUCT_ID" == "gar-servo-pet" ]] || \
-  die "deployment product must be gar-servo-pet: $GAR_PRODUCT_ID"
+[[ "$EVV_PRODUCT_ID" == "gar-servo-pet" ]] || \
+  die "deployment product must be gar-servo-pet: $EVV_PRODUCT_ID"
 [[ "$GAR_APP_ID" == "gar-servo-pet" ]] || \
   die "this Product Target Capsule expects gar-servo-pet: $GAR_APP_ID"
-[[ "$GAR_TARGET_ARTIFACT_KIND" == "uuu-image-and-app" ]] || \
-  die "deployment artifact kind must be uuu-image-and-app: $GAR_TARGET_ARTIFACT_KIND"
+[[ "$EVV_TARGET_ARTIFACT_KIND" == "uuu-image-and-app" ]] || \
+  die "deployment artifact kind must be uuu-image-and-app: $EVV_TARGET_ARTIFACT_KIND"
 if [[ "${1:-}" != clean ]]; then
-  [[ -f "$GAR_HARDWARE_BINDING" ]] || die "hardware binding is missing"
+  [[ -f "$EVV_HARDWARE_BINDING" ]] || die "hardware binding is missing"
 fi
-[[ -f "$GAR_TARGET_ARTIFACT_MANIFEST" ]] || die "artifact manifest is missing"
+[[ -f "$EVV_TARGET_ARTIFACT_MANIFEST" ]] || die "artifact manifest is missing"
 
 case "$app_dir" in
   "${repo_root}/"*) app_relative="${app_dir#"${repo_root}/"}" ;;
   *) die "application directory must be inside the Product repository: $app_dir" ;;
 esac
-case "$GAR_APP_BINARY" in
-  "${app_dir}/"*) app_binary_relative="${GAR_APP_BINARY#"${app_dir}/"}" ;;
-  *) die "application binary must be inside the Application Capsule: $GAR_APP_BINARY" ;;
+case "$EVV_APP_BINARY" in
+  "${app_dir}/"*) app_binary_relative="${EVV_APP_BINARY#"${app_dir}/"}" ;;
+  *) die "application binary must be inside the Application Capsule: $EVV_APP_BINARY" ;;
 esac
 uuu_stage="${tools_dir}/targets/frdm-imx91s/provisioning/uuu/stage.sh"
 
@@ -123,11 +123,11 @@ uuu_stage="${tools_dir}/targets/frdm-imx91s/provisioning/uuu/stage.sh"
 [[ -d "$tools_dir" ]] || die "missing evv-tools submodule: $tools_dir"
 [[ -x "$uuu_stage" ]] || die "FRDM-IMX91S staging tool is missing: $uuu_stage"
 [[ -f "${app_dir}/Makefile" ]] || die "application Makefile is missing: ${app_dir}/Makefile"
-[[ -f "$GAR_APP_ENTRYPOINT" ]] || die "application entrypoint is missing: $GAR_APP_ENTRYPOINT"
-[[ -f "$GAR_APP_README" ]] || die "application README is missing: $GAR_APP_README"
-[[ -f "$GAR_RUNTIME_I2C_CONFIG" ]] || die "runtime I2C config is missing"
-[[ -f "$GAR_RUNTIME_CONNECTIONS_CONFIG" ]] || die "runtime connections config is missing"
-[[ -f "$GAR_RUNTIME_SERVO_CONFIG" ]] || die "runtime servo config is missing"
+[[ -f "$EVV_APP_ENTRYPOINT" ]] || die "application entrypoint is missing: $EVV_APP_ENTRYPOINT"
+[[ -f "$EVV_APP_README" ]] || die "application README is missing: $EVV_APP_README"
+[[ -f "$EVV_RUNTIME_I2C_CONFIG" ]] || die "runtime I2C config is missing"
+[[ -f "$EVV_RUNTIME_CONNECTIONS_CONFIG" ]] || die "runtime connections config is missing"
+[[ -f "$EVV_RUNTIME_SERVO_CONFIG" ]] || die "runtime servo config is missing"
 [[ -f "$archive_tool" ]] || die "overlay archive tool is missing: $archive_tool"
 command -v python3 >/dev/null 2>&1 || die "python3 is required"
 [[ "$GAR_IMX91S_FACTORY_SCRIPT_NAME" == "Factory-uuu-gar-servo-pet.lst" ]] || \
@@ -159,7 +159,7 @@ make_in_container() {
     -v "${repo_root}:/workspace" \
     -w "/workspace/${app_relative}" \
     "$build_image" \
-    make "${force[@]}" "$goal" TARGET_CC="$GAR_BOARD_TARGET_CC" TARGET_LDFLAGS="$GAR_BOARD_TARGET_LDFLAGS"
+    make "${force[@]}" "$goal" TARGET_CC="$EVV_BOARD_TARGET_CC" TARGET_LDFLAGS="$EVV_BOARD_TARGET_LDFLAGS"
 }
 
 uuu_checksum_paths=(
@@ -194,7 +194,7 @@ write_uuu_checksums() {
 
 artifact_is_this_target() {
   [[ -f "${artifact_root}/artifact.json" ]] || return 1
-  python3 - "${artifact_root}/artifact.json" "$GAR_TARGET" "$GAR_APP_ID" "$GAR_APP_INSTALL_DIR" <<'PY'
+  python3 - "${artifact_root}/artifact.json" "$GAR_TARGET" "$GAR_APP_ID" "$EVV_APP_INSTALL_DIR" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -251,7 +251,7 @@ if [[ "${1:-}" == "clean" ]]; then
     python3 "$archive_tool" extract \
       --input "${clean_next}/pub/rootfs/usr.local.tar.bz2" \
       --output "${clean_work}/overlay"
-    rm -rf -- "${clean_work}/overlay${GAR_APP_INSTALL_DIR}"
+    rm -rf -- "${clean_work}/overlay${EVV_APP_INSTALL_DIR}"
     python3 "$archive_tool" create \
       --input "${clean_work}/overlay" \
       --output "${clean_work}/usr.local.tar.bz2"
@@ -309,18 +309,18 @@ if [[ -e "$artifact_root" ]]; then
 fi
 
 if command -v "$target_cc" >/dev/null 2>&1 && command -v make >/dev/null 2>&1; then
-  make -B -C "$app_dir" "$GAR_APP_BUILD_GOAL" TARGET_CC="$target_cc" TARGET_LDFLAGS="$GAR_BOARD_TARGET_LDFLAGS"
+  make -B -C "$app_dir" "$EVV_APP_BUILD_GOAL" TARGET_CC="$target_cc" TARGET_LDFLAGS="$EVV_BOARD_TARGET_LDFLAGS"
 else
-  make_in_container "$GAR_APP_BUILD_GOAL"
+  make_in_container "$EVV_APP_BUILD_GOAL"
 fi
 
-app_binary="$GAR_APP_BINARY"
+app_binary="$EVV_APP_BINARY"
 [[ -x "$app_binary" ]] || die "target binary was not generated: $app_binary"
 
 verify_aarch64() {
   local binary="$1"
   if command -v readelf >/dev/null 2>&1; then
-    readelf -h "$binary" | grep -Eq "Machine:[[:space:]]+${GAR_BOARD_ELF_MACHINE}"
+    readelf -h "$binary" | grep -Eq "Machine:[[:space:]]+${EVV_BOARD_ELF_MACHINE}"
     return
   fi
   require_build_container
@@ -329,7 +329,7 @@ verify_aarch64() {
     -v "${repo_root}:/workspace:ro" \
     "$build_image" \
     readelf -h "/workspace/${app_relative}/${app_binary_relative}" \
-    | grep -Eq "Machine:[[:space:]]+${GAR_BOARD_ELF_MACHINE}"
+    | grep -Eq "Machine:[[:space:]]+${EVV_BOARD_ELF_MACHINE}"
 }
 verify_aarch64 "$app_binary" || die "application binary is not AArch64"
 
@@ -373,18 +373,18 @@ for relative in "${required_inputs[@]}"; do
   install -D -m 0644 "${artifact_root}/${relative}" "${component_input}/${relative}"
 done
 
-install -D -m 0755 "$app_binary" "${app_package}/${GAR_APP_BINARY_NAME}"
-install -D -m 0755 "$GAR_APP_ENTRYPOINT" "${app_package}/${GAR_APP_ENTRYPOINT_NAME}"
-install -D -m 0644 "$GAR_APP_README" "${app_package}/README.md"
+install -D -m 0755 "$app_binary" "${app_package}/${EVV_APP_BINARY_NAME}"
+install -D -m 0755 "$EVV_APP_ENTRYPOINT" "${app_package}/${EVV_APP_ENTRYPOINT_NAME}"
+install -D -m 0644 "$EVV_APP_README" "${app_package}/README.md"
 install -D -m 0644 \
-  "$GAR_RUNTIME_I2C_CONFIG" \
-  "${app_package}/${GAR_APP_I2C_CONFIG_DEST}"
+  "$EVV_RUNTIME_I2C_CONFIG" \
+  "${app_package}/${EVV_APP_I2C_CONFIG_DEST}"
 install -D -m 0644 \
-  "$GAR_RUNTIME_CONNECTIONS_CONFIG" \
-  "${app_package}/${GAR_APP_CONNECTIONS_CONFIG_DEST}"
+  "$EVV_RUNTIME_CONNECTIONS_CONFIG" \
+  "${app_package}/${EVV_APP_CONNECTIONS_CONFIG_DEST}"
 install -D -m 0644 \
-  "$GAR_RUNTIME_SERVO_CONFIG" \
-  "${app_package}/${GAR_APP_SERVO_CONFIG_DEST}"
+  "$EVV_RUNTIME_SERVO_CONFIG" \
+  "${app_package}/${EVV_APP_SERVO_CONFIG_DEST}"
 
 python3 "${repo_root}/tools/product.py" stage-board --output "${app_package}/board"
 
@@ -392,7 +392,7 @@ python3 "$archive_tool" extract \
   --input "${artifact_root}/pub/rootfs/usr.local.tar.bz2" \
   --output "$overlay_root"
 
-overlay_app="${overlay_root}${GAR_APP_INSTALL_DIR}"
+overlay_app="${overlay_root}${EVV_APP_INSTALL_DIR}"
 rm -rf -- "$overlay_app"
 mkdir -p "$overlay_app"
 cp -a "${app_package}/." "$overlay_app/"
@@ -404,7 +404,7 @@ python3 "$archive_tool" create \
 
 uuu_config="${GAR_IMX91S_UUU_CONFIG:-$target_local_config}"
 if [[ ! -f "$uuu_config" ]]; then
-  uuu_config="$GAR_TARGET_DEFAULT_CONFIG"
+  uuu_config="$EVV_TARGET_DEFAULT_CONFIG"
 fi
 stage_args=(
   --input-dir "$component_input"
@@ -416,7 +416,7 @@ if [[ "${GAR_IMX91S_NAND_LAYOUT_CONFIRMED:-0}" != "1" ]]; then
     die "NAND layout is unconfirmed; set GAR_ALLOW_UNCONFIRMED_UUU=1 only for an intentionally write-blocked review artifact"
   stage_args+=(--allow-unconfirmed)
 fi
-if [[ "${GAR_VALIDATE_UUU:-0}" == "1" ]]; then
+if [[ "${EVV_VALIDATE_UUU:-0}" == "1" ]]; then
   stage_args+=(--validate)
 fi
 export GAR_IMX91S_FACTORY_SCRIPT_NAME GAR_PRODUCT_NAME
@@ -443,7 +443,7 @@ rm -rf -- "$app_destination"
 mkdir -p "$app_destination"
 cp -a "${app_package}/." "$app_destination/"
 install -m 0644 \
-  "$GAR_TARGET_ARTIFACT_MANIFEST" \
+  "$EVV_TARGET_ARTIFACT_MANIFEST" \
   "${next_root}/artifact.json"
 if [[ -n "${SOURCE_DATE_EPOCH:-}" ]]; then
   [[ "$SOURCE_DATE_EPOCH" =~ ^[0-9]+$ ]] || die "SOURCE_DATE_EPOCH must be an integer"
@@ -455,14 +455,14 @@ cat > "${next_root}/bundle-info.txt" <<EOF
 ${GAR_PRODUCT_NAME:-GarServoPet} FRDM-IMX91S target bundle
 Generated: ${bundle_generated}
 SPI-NAND layout confirmed: ${GAR_IMX91S_NAND_LAYOUT_CONFIRMED:-0}
-Application: ${GAR_APP_INSTALL_DIR}/${GAR_APP_ENTRYPOINT_NAME}
+Application: ${EVV_APP_INSTALL_DIR}/${EVV_APP_ENTRYPOINT_NAME}
 The same application payload is present in deploy.app and in the Product
 rootfs overlay used by the UUU factory script.
 EOF
 
-[[ -x "${next_root}/files/${GAR_APP_ID}/${GAR_APP_ENTRYPOINT_NAME}" ]] || \
+[[ -x "${next_root}/files/${GAR_APP_ID}/${EVV_APP_ENTRYPOINT_NAME}" ]] || \
   die "staged application entrypoint is not executable"
-[[ -x "${next_root}/files/${GAR_APP_ID}/${GAR_APP_BINARY_NAME}" ]] || \
+[[ -x "${next_root}/files/${GAR_APP_ID}/${EVV_APP_BINARY_NAME}" ]] || \
   die "staged application binary is not executable"
 [[ -f "${next_root}/${GAR_IMX91S_FACTORY_SCRIPT_NAME}" ]] || die "staged factory script is missing"
 (

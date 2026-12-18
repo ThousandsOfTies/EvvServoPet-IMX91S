@@ -26,7 +26,7 @@ jobs:
           done
           eval "$(python3 tools/product.py board-environment)"
           make -C repos/app target-build \
-            TARGET_CC="$GAR_BOARD_TARGET_CC" TARGET_LDFLAGS="$GAR_BOARD_TARGET_LDFLAGS"
+            TARGET_CC="$EVV_BOARD_TARGET_CC" TARGET_LDFLAGS="$EVV_BOARD_TARGET_LDFLAGS"
           readelf -h repos/app/build/target/gar-servoctl \
             | grep -Eq 'Machine:[[:space:]]+AArch64'
           test -f repos/app/README.md

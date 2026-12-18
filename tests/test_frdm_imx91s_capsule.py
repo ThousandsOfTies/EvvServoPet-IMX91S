@@ -32,7 +32,7 @@ class FrdmImx91sCapsuleTests(unittest.TestCase):
         self.assertTrue(all(path.is_file() for path in expected))
         self.assertFalse((CAPSULE / "device-tree/imx91s-gar-servo-pet-i2c4-overlay.dtso").exists())
         builder = (CAPSULE / "device-tree/build.sh").read_text(encoding="utf-8")
-        self.assertIn('"${GAR_BOARD_ROOT}/tools/board.py"', builder)
+        self.assertIn('"${EVV_BOARD_ROOT}/tools/board.py"', builder)
         self.assertNotIn("40000b9e", builder)
         self.assertFalse(
             (REPO_ROOT / "hardware" / "devicetree" / "imx91s-i2c4-pca9685.dtso").exists()

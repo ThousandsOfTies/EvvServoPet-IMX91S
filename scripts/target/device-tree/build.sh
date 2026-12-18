@@ -6,7 +6,7 @@ board_environment="$(python3 "${repo_root}/tools/product.py" board-environment)"
 eval "$board_environment"
 unset board_environment
 default_kernel_dir="${repo_root}/artifacts/from-codespace/pub/kernel"
-base_dtb="${GAR_IMX91S_BASE_DTB:-${default_kernel_dir}/${GAR_BOARD_BASE_DTB}}"
+base_dtb="${GAR_IMX91S_BASE_DTB:-${default_kernel_dir}/${EVV_BOARD_BASE_DTB}}"
 overlay="${GAR_IMX91S_DT_OVERLAY:-}"
 output="${GAR_IMX91S_PRODUCT_DTB:-${default_kernel_dir}/imx91-11x11-frdm-imx91s-gar-servo-pet.dtb}"
 while (($#)); do
@@ -31,5 +31,5 @@ trap 'rm -rf -- "$work"' EXIT
 python3 "${repo_root}/tools/product.py" dtb-policy --output "${work}/policy.json"
 options=()
 [[ -z "$overlay" ]] || options+=(--overlay "$overlay")
-python3 "${GAR_BOARD_ROOT}/tools/board.py" --profile "$GAR_BOARD_PROFILE" build-dtb \
+python3 "${EVV_BOARD_ROOT}/tools/board.py" --profile "$EVV_BOARD_PROFILE" build-dtb \
   --policy "${work}/policy.json" --base "$base_dtb" --output "$output" "${options[@]}"

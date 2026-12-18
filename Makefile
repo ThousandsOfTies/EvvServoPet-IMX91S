@@ -45,10 +45,10 @@ check:
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
 	node --test tests/servo-model.test.mjs tests/panel-demo.test.mjs tests/gamepad.test.mjs
 	tests/test_product_target_clean.sh
-	GAR_BUILD_IMAGE="$(BUILD_IMAGE)" bash tests/test_native_application.sh
+	EVV_BUILD_IMAGE="$(BUILD_IMAGE)" bash tests/test_native_application.sh
 
 clean:
 	@if [ -x "$(PRODUCT_CLEAN_SCRIPT)" ]; then \
-		GAR_ARTIFACT_ROOT="$(ARTIFACT_ROOT)" \
+		EVV_ARTIFACT_ROOT="$(ARTIFACT_ROOT)" \
 			"$(PRODUCT_CLEAN_SCRIPT)" clean; \
 	fi
