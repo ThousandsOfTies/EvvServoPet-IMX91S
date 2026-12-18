@@ -1,6 +1,6 @@
 # EvvServoPet-IMX91S FRDM-IMX91S target
 
-このディレクトリはGarServoPet-IMX91S固有の物理ターゲット実装です。
+このディレクトリはEvvServoPet-IMX91S固有の物理ターゲット実装です。
 
 ```text
 target/

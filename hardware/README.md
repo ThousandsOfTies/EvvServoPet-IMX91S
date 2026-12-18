@@ -1,6 +1,6 @@
 # EvvServoPet-IMX91S hardware
 
-このディレクトリは、FRDM-IMX91S版GarServoPet固有の配線と機械校正を所有します。
+このディレクトリは、FRDM-IMX91S版EvvServoPet固有の配線と機械校正を所有します。
 
 - `interfaces.csv`: LPI2C4、速度・電圧などProductの電気的要求
 - `i2c.csv`: applicationが使う `/dev/i2c-3` とPCA9685 address `0x40`

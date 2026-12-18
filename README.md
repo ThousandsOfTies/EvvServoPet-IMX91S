@@ -59,7 +59,7 @@ python repos/tools/web-simulator/serve.py --panel repos/app/simulation/panel --p
 を実行し、ブラウザで http://127.0.0.1:8766 を開くと、VMなしで4サーボのデモを操作できます。
 
 
-GarServoPet の NXP FRDM-IMX91S 製品リポジトリです。1つのApplication Capsule
+EvvServoPet の NXP FRDM-IMX91S 製品リポジトリです。1つのApplication Capsule
 `evv-app-servo-pet` と、1つの物理ターゲット `frdm-imx91s` を固定して構成します。
 
 このリポジトリにはターゲット選択機能がありません。別のコントローラを使う
